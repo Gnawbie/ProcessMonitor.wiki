@@ -13,27 +13,37 @@ Unblock-File -Path ".\ProcessMonitor.ps1"
 
 **2. See the actual error**
 
-Double-click **`Test-RunVisible.bat`** -- runs the script in a visible console so you can read the error.
+Double-click **`Test-RunVisible.bat`** — runs the script in a visible console so you can read the error.
 
-Or use **`Diagnose-Monitor.bat`** -- unblocks the file and runs it visibly.
+Or use **`Diagnose-Monitor.bat`** — unblocks the file and runs it visibly.
+
+---
+
+## Start-Monitor.bat says "already running" but there's no tray icon
+
+**Old behaviour (now fixed):** A stale PID file used to block startup even when the monitor wasn't actually running.
+
+**Current behaviour:** Start-Monitor now checks WMI directly to confirm the monitor is actually running. If the PID file is stale, it is automatically deleted and the monitor starts fresh. No manual cleanup needed.
+
+If you're still seeing this on an older copy of the file, manually delete the stale PID file:
+```
+%USERPROFILE%\ProcessMonitorLogs\.monitor.pid
+```
+Then pull the latest version of `Start-Monitor.bat` and re-run.
+
+---
+
+## Start-Monitor.bat shows a blank PID or a `Get-Process` error
+
+**Cause:** A `cmd.exe` quoting bug in older versions of `Start-Monitor.bat` caused the PID variable to come back empty, which then caused `Get-Process -Id` to fail with *"Missing an argument"*.
+
+**Fix:** Pull the latest `Start-Monitor.bat` — it now uses a temp PowerShell script file instead of inline `-Command` strings, which avoids the quoting issue entirely.
 
 ---
 
 ## Stop-Monitor.bat says "not running" but the tray icon is still there
 
 The stop script searches for the process by command line. Open Task Manager -> Details tab -> find `powershell.exe` -> End task.
-
----
-
-## Start-Monitor.bat says "already running" but there's no tray icon
-
-A stale PID file is left over. Delete it:
-
-```
-%USERPROFILE%\ProcessMonitorLogs\.monitor.pid
-```
-
-Then start the monitor again.
 
 ---
 
