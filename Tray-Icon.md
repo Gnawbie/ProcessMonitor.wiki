@@ -35,6 +35,17 @@ When muted:
 - The tooltip changes to `Process Monitor - Running (muted)`
 - A checkmark appears next to the menu item
 - Balloon tips are suppressed
-- **Crashes are still written to `errors_YYYY-MM-DD.log`** -- mute only affects the on-screen popup
+- **Crashes are still written to `errors_YYYY-MM-DD.log`** — mute only affects the on-screen popup
 
 Click **Mute Notifications** again to unmute.
+
+### Mute persists across restarts
+
+The mute setting is saved to `settings.cfg` in the log folder whenever you toggle it. The next time the monitor starts, it reads this file and restores your preference automatically — including the tray tooltip and menu checkmark.
+
+**File location:** `%USERPROFILE%\ProcessMonitorLogs\settings.cfg`
+
+To reset to unmuted without launching the monitor, delete `settings.cfg` or open it and set:
+```
+Muted=false
+```
