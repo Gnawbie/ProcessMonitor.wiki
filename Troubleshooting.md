@@ -76,3 +76,27 @@ Edit the `$SkipNames` array near the top of `ProcessMonitor.ps1` to add processe
 ```powershell
 $SkipNames = @("System", "Idle", "Registry", "smss.exe", "csrss.exe", "yourapp.exe")
 ```
+
+---
+
+## Start-Monitor.bat shows "WARNING: Monitor did not start - PID file never appeared"
+
+This means the monitor launched but exited immediately before writing the PID file. There are two known causes, both now fixed in the latest version:
+
+**Cause 1: Encoding error in `ProcessMonitor.ps1`**
+
+Older versions contained em-dash characters (`—`) in the crash description strings. PowerShell 5.1 reads `.ps1` files as Windows-1252 by default, causing those UTF-8 multi-byte characters to corrupt the entire parse — the script would fail silently before doing anything, including writing the PID file.
+
+**Cause 2: Syntax error in `Get-WerCrashDetail`**
+
+A `return if (...)` statement (invalid PowerShell) in the WER lookup function also caused a silent parse failure on startup.
+
+**Fix for both:** Pull the latest `ProcessMonitor.ps1`. You can verify the script parses cleanly by running this in PowerShell:
+```powershell
+$errors = $null
+$null = [System.Management.Automation.Language.Parser]::ParseFile("$env:USERPROFILE\path\to\ProcessMonitor.ps1", [ref]$null, [ref]$errors)
+$errors
+```
+An empty output means no parse errors. If errors appear, re-download the file from the repo.
+
+**Quick test:** Double-click `Test-RunVisible.bat` — if the script has a syntax error, PowerShell will print it to the visible console before exiting.
