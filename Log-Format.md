@@ -26,6 +26,14 @@ Each process exit produces one line. Crashes produce an additional `why -->` exp
 
 ---
 
+## Real-world log screenshot
+
+The following screenshot shows actual entries from `errors_2026-03-26.log`, grouped by error type:
+
+![Error log examples](images/error-log-examples.png)
+
+---
+
 ## Examples
 
 **Clean close:**
