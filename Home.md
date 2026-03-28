@@ -6,8 +6,8 @@ A silent Windows background utility that logs every program close system-wide an
 
 ## What it does
 
-- Watches **all** running processes using WMI
-- Logs every program close to a daily `.log` file
+- Watches **all** running processes using WMI (crashes only — clean exits are ignored)
+- Logs every program crash to a daily `.log` file
 - Writes crashes (non-zero exit codes) to a separate `errors_` log
 - Shows a **system tray icon** so you always know it's running
 - Pops a **balloon notification** when a crash is detected (mute-able)

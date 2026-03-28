@@ -100,3 +100,11 @@ $errors
 An empty output means no parse errors. If errors appear, re-download the file from the repo.
 
 **Quick test:** Double-click `Test-RunVisible.bat` — if the script has a syntax error, PowerShell will print it to the visible console before exiting.
+
+---
+
+## The log file is empty / nothing is being logged
+
+**Expected behaviour (v1.1+):** ProcessMonitor now only logs crashes (non-zero exit codes). Clean exits are silently ignored. If your log file is empty or very sparse, that is a good sign — it means nothing has crashed.
+
+To confirm the monitor is running, hover over the green tray icon — it should show `Process Monitor - Running`.
