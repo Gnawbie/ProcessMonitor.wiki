@@ -108,3 +108,13 @@ An empty output means no parse errors. If errors appear, re-download the file fr
 **Expected behaviour (v1.1+):** ProcessMonitor now only logs crashes (non-zero exit codes). Clean exits are silently ignored. If your log file is empty or very sparse, that is a good sign — it means nothing has crashed.
 
 To confirm the monitor is running, hover over the green tray icon — it should show `Process Monitor - Running`.
+
+---
+
+## Log file is full of "WARN | Watcher error: You cannot call a method on a null-valued expression."
+
+**Cause:** `WaitForNextEvent()` can return `null` in some Windows PowerShell 5.1 builds instead of throwing a `ManagementException` on timeout. The code then tried to access `.Properties` on a null object, hitting the WARN catch block on nearly every loop iteration.
+
+This was always happening but was invisible before because CLOSE log entries drowned it out. After the "ignore clean exits" change, the WARNs became the only entries in the log.
+
+**Fix:** Pull the latest `ProcessMonitor.ps1` — it now null-checks the event object before touching its properties, so these cases silently `continue` instead of logging a warning.
