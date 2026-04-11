@@ -118,3 +118,18 @@ To confirm the monitor is running, hover over the green tray icon — it should 
 This was always happening but was invisible before because CLOSE log entries drowned it out. After the "ignore clean exits" change, the WARNs became the only entries in the log.
 
 **Fix:** Pull the latest `ProcessMonitor.ps1` — it now null-checks the event object before touching its properties, so these cases silently `continue` instead of logging a warning.
+
+---
+
+## "Cannot convert value to type System.UInt32" error on startup
+
+**Error message:**
+```
+Cannot convert value "-1073741819" to type "System.UInt32".
+At ProcessMonitor.ps1:52 char:1
++ $script:ExitCodeTable = @{
+```
+
+**Cause:** PowerShell 5.1 parses hex literals larger than `0x7FFFFFFF` as signed 32-bit integers — so `0xC0000005` becomes `-1073741819`. Casting that negative value to `[uint32]` then fails at startup before the monitor even runs.
+
+**Fix:** Pull the latest `ProcessMonitor.ps1`. The exit code table now uses plain hex strings as keys (`"0xC0000005"`) which have no type casting issues.
